@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨海大桥二层网络运维管理模拟</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>跨海大桥二层网络运维管理协议模拟</h1>
+  <div class="meta">
+    <span>逻辑时间：<b id="clock">0</b> ms</span>
+    <span id="fault-banner" class="banner hidden"></span>
+  </div>
+</header>
+
+<section class="panel">
+  <h2>① 故障注入 / 清除</h2>
+  <div class="row">
+    <button data-kind="link-broken">双向断纤</button>
+    <button data-kind="link-oneway">单向链路故障</button>
+    <button data-kind="link-loss">丢包劣化(30%~60%)</button>
+    <button data-kind="prio-block">单优先级队列堵死</button>
+    <button data-kind="level-misconfig">MEP级别配置错误</button>
+    <button data-kind="random" class="accent">随机一种(固定种子)</button>
+    <button id="btn-clear" class="warn">清除故障</button>
+  </div>
+  <div id="fault-detail" class="fault-detail">当前无注入故障</div>
+</section>
+
+<section class="panel">
+  <h2>② 维护域与端点连通状态</h2>
+  <div id="domains"></div>
+</section>
+
+<section class="panel">
+  <h2>③ 机柜链路拓扑（长链，按真实机柜顺序）</h2>
+  <div id="topology" class="topo"></div>
+</section>
+
+<section class="panel two-col">
+  <div>
+    <h2>④ 链路追踪（定位断点）</h2>
+    <div class="row">
+      <label>级别
+        <select id="trace-level"></select>
+      </label>
+      <label>源端点
+        <select id="trace-src"></select>
+      </label>
+      <label>目标端点
+        <select id="trace-dst"></select>
+      </label>
+      <button id="btn-trace" class="accent">发起追踪</button>
+    </div>
+    <div id="trace-result" class="result"></div>
+  </div>
+  <div>
+    <h2>⑤ 批量环回（按往返时间排序）</h2>
+    <div class="row">
+      <label>级别
+        <select id="loop-level"></select>
+      </label>
+      <label>源端点
+        <select id="loop-src"></select>
+      </label>
+      <label>优先级
+        <select id="loop-prio"></select>
+      </label>
+      <button id="btn-loop" class="accent">批量环回本层全部端点</button>
+    </div>
+    <div id="loop-result" class="result"></div>
+  </div>
+</section>
+
+<section class="panel two-col">
+  <div>
+    <h2>⑥ 告警事件（各级别条数统计）</h2>
+    <div id="alarm-count" class="alarm-count"></div>
+    <div id="alarms" class="alarm-list"></div>
+  </div>
+  <div>
+    <h2>⑦ 各维护域检测报文带宽占用</h2>
+    <div id="bandwidth"></div>
+  </div>
+</section>
+
+<footer>
+  检测帧固定 128 字节 · CCM 间隔随级别指数增长（高层间隔长、低层间隔短）·
+  规则：低级别报文在高级别 MEP 处丢弃并计数，高级别报文原样透传
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
